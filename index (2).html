@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarvis Legree — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #4B0082;
+    --purple-light: #6B21A8;
+    --purple-mid: #7C3AED;
+    --gold: #F59E0B;
+    --gold-light: #FCD34D;
+    --orange: #F56600;
+    --cream: #FAF8F5;
+    --dark: #0D0A12;
+    --dark-2: #1A1525;
+    --text: #1C1B1F;
+    --text-muted: #6B7280;
+    --border: rgba(75,0,130,0.12);
+    --card-bg: #FFFFFF;
+    --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--purple);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted);
+    text-decoration: none; transition: var(--transition);
+  }
+  .nav-links a:hover { color: var(--purple); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(75,0,130,0.5) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,99,0,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 80% 10%, rgba(245,158,11,0.08) 0%, transparent 60%);
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--gold);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.1s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 900; line-height: 0.95;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name em { color: var(--gold); font-style: normal; }
+  .hero-tagline {
+    font-size: 1.15rem; font-weight: 300; color: rgba(255,255,255,0.65);
+    max-width: 520px; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+  }
+  .hero-verse {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; font-style: italic;
+    color: rgba(245,158,11,0.7); margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.45s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.55s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.75rem; border-radius: 4px;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: var(--transition); cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,158,11,0.3); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 2.5rem;
+    display: flex; gap: 2.5rem; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 2.5rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--orange);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    color: var(--dark); margin-bottom: 1rem; line-height: 1.15;
+  }
+  .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 540px; margin-bottom: 3.5rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ─── ABOUT ─── */
+  #about { background: #fff; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: #374151; margin-bottom: 1.25rem; font-size: 1rem; }
+  .about-quote {
+    border-left: 3px solid var(--gold); padding-left: 1.5rem;
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    color: var(--purple); font-style: italic; margin: 2rem 0;
+    line-height: 1.5;
+  }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .skill-card {
+    background: var(--cream); border-radius: 8px;
+    padding: 1.25rem 1.5rem; border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .skill-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+  .skill-card-label {
+    font-size: 0.68rem; font-weight: 600; color: var(--orange);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .skill-card-items { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── CAPSTONE ─── */
+  #capstone {
+    background: var(--dark);
+    color: #fff;
+    position: relative; overflow: hidden;
+  }
+  #capstone::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(75,0,130,0.4) 0%, transparent 70%);
+  }
+  #capstone .section-title { color: #fff; }
+  #capstone .section-sub { color: rgba(255,255,255,0.5); }
+  .capstone-inner { position: relative; z-index: 1; }
+  .capstone-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 100px; padding: 0.4rem 1rem;
+    font-size: 0.75rem; color: var(--gold); font-weight: 600;
+    letter-spacing: 0.06em; margin-bottom: 2rem;
+  }
+  .capstone-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
+  .capstone-text p { color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-size: 0.97rem; }
+  .capstone-text h3 { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.3rem; margin: 2rem 0 0.75rem; }
+  .fin-snapshot { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fin-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 1.5rem;
+    transition: var(--transition);
+  }
+  .fin-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(245,158,11,0.4); }
+  .fin-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; font-weight: 700; color: var(--gold);
+    line-height: 1; margin-bottom: 0.4rem;
+  }
+  .fin-key { font-size: 0.72rem; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; }
+  .pillars { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .pillar {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: rgba(255,255,255,0.04); border-radius: 8px; padding: 1rem 1.25rem;
+    border-left: 3px solid var(--orange);
+  }
+  .pillar-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .pillar-title { font-weight: 600; font-size: 0.9rem; color: #fff; margin-bottom: 0.2rem; }
+  .pillar-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: #fff; border-radius: 12px;
+    border: 1px solid var(--border); padding: 2rem;
+    transition: var(--transition); cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: var(--transition);
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(75,0,130,0.1); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-tag {
+    display: inline-block; background: rgba(75,0,130,0.08);
+    color: var(--purple); font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.3rem 0.75rem; border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .project-card.featured .project-tag { background: rgba(245,99,0,0.1); color: var(--orange); }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.75rem; line-height: 1.3; }
+  .project-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .project-desc { font-size: 0.9rem; color: #4B5563; line-height: 1.65; }
+  .project-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+  .skill-tag {
+    font-size: 0.7rem; color: var(--purple-mid);
+    background: rgba(124,58,237,0.06); border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* ─── SKILLS SHOWCASE (new section) ─── */
+  #skills { background: #fff; }
+  .skills-showcase { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+  .skill-category { }
+  .skill-cat-title {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    color: var(--orange); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.65rem 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+    font-size: 0.9rem; color: #374151;
+  }
+  .skill-list li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ─── RESUME ─── */
+  #resume { background: var(--cream); }
+  .resume-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+  .resume-section { margin-bottom: 2.5rem; }
+  .resume-section-title {
+    font-size: 0.7rem; font-weight: 600; color: var(--orange);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .resume-item { margin-bottom: 1.5rem; }
+  .resume-item-title { font-weight: 600; font-size: 0.97rem; color: var(--dark); }
+  .resume-item-sub { font-size: 0.82rem; color: var(--purple-light); margin: 0.1rem 0; }
+  .resume-item-date { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .resume-item ul { padding-left: 1.1rem; }
+  .resume-item ul li { font-size: 0.88rem; color: #4B5563; margin-bottom: 0.35rem; }
+  .objective-box {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    border-radius: 12px; padding: 2rem;
+    color: #fff; margin-bottom: 2rem;
+  }
+  .objective-box p { font-size: 0.95rem; line-height: 1.7; opacity: 0.9; }
+  .download-bar {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;
+  }
+
+  /* ─── REFLECTION ─── */
+  #reflection { background: #fff; }
+  .reflection-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+  .reflection-card {
+    background: var(--cream); border-radius: 12px;
+    padding: 2rem; border: 1px solid var(--border);
+    position: relative;
+  }
+  .reflection-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900; line-height: 1;
+    color: rgba(75,0,130,0.06); position: absolute;
+    top: 1rem; right: 1.5rem;
+  }
+  .reflection-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 1rem; }
+  .reflection-text { font-size: 0.9rem; color: #4B5563; line-height: 1.7; }
+  .verse-banner {
+    text-align: center; padding: 3.5rem 2rem; margin-top: 3rem;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+    border-radius: 16px;
+  }
+  .verse-banner blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-style: italic;
+    color: var(--gold); line-height: 1.6; max-width: 700px; margin: 0 auto 1rem;
+  }
+  .verse-banner cite { font-size: 0.82rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+  /* ─── AI REFLECTION (new section for extra credit) ─── */
+  #ai-reflection {
+    background: linear-gradient(135deg, var(--purple) 0%, var(--dark) 100%);
+    color: #fff;
+  }
+  #ai-reflection .section-title { color: #fff; }
+  #ai-reflection .section-sub { color: rgba(255,255,255,0.5); }
+  .ai-content {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 2.5rem;
+    font-size: 0.97rem; color: rgba(255,255,255,0.8); line-height: 1.8;
+  }
+  .ai-content p { margin-bottom: 1.1rem; }
+  .ai-content p:last-child { margin-bottom: 0; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--dark); }
+  #contact .section-title { color: #fff; }
+  #contact .section-sub { color: rgba(255,255,255,0.5); }
+  .contact-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.25rem; max-width: 600px; }
+  .contact-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 1.5rem;
+    text-decoration: none; transition: var(--transition);
+    display: block;
+  }
+  .contact-card:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); transform: translateY(-2px); }
+  .contact-label { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .contact-val { font-size: 0.92rem; color: #fff; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 2rem;
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.78rem; color: rgba(255,255,255,0.25);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.72rem; }
+    section { padding: 4rem 1.25rem; }
+    #hero { padding: 6rem 1.25rem 4rem; }
+    .about-grid, .capstone-grid, .resume-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-showcase { grid-template-columns: 1fr; }
+    .reflection-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; gap: 2rem; }
+    .hero-stats { opacity: 1; animation: none; }
+    .fin-snapshot { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">J<span>.</span>Legree</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#capstone">Capstone</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#resume">Résumé</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">BA 432 · Senior Capstone · Benedict College · Class of 2026</p>
+    <h1 class="hero-name">Jarvis<br><em>Legree</em></h1>
+    <p class="hero-tagline">Business Management graduate · Founder of Jarvis Elite Development Basketball Academy · Faith-driven entrepreneur building real things for real communities.</p>
+    <p class="hero-verse">"For I know the thoughts that I think toward you, saith the LORD..." — Jeremiah 29:11</p>
+    <div class="hero-cta">
+      <a href="#capstone" class="btn btn-primary">View Capstone</a>
+      <a href="#resume" class="btn btn-outline">View Résumé</a>
+      <a href="https://linkedin.com/in/jarvis-legree-69b905326" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">2.87</span>
+      <span class="stat-label">GPA</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">119</span>
+      <span class="stat-label">Credit Hours</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Major Projects</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">May '26</span>
+      <span class="stat-label">Graduation</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label reveal">Introduction</p>
+        <h2 class="section-title reveal">About Me</h2>
+        <p class="reveal">I am a Business Management senior at Benedict College graduating in May 2026, and I am the founder of Jarvis Elite Development Basketball Academy — a faith-based basketball training organization serving youth and adult athletes in Columbia, SC. Everything I have built in the classroom has been in service of something real: a business I intend to launch the moment I walk across that stage.</p>
+        <div class="about-quote reveal">"I came to Benedict with a dream. I am leaving with the proof."</div>
+        <p class="reveal">My path here was built through work. I held jobs continuously throughout college — because those experiences taught me discipline, accountability, and the ability to operate under pressure. I know what it means to show up when you are tired. I know what a real team looks like.</p>
+        <p class="reveal">My why is personal. I grew up in this area, played basketball at the high school and collegiate level, and watched talented young athletes go underdeveloped. JEDBA is my answer to that gap — anchored in Jeremiah 29:11.</p>
+      </div>
+      <div>
+        <p class="section-label reveal">Competencies</p>
+        <h3 class="section-title reveal" style="font-size:1.8rem;margin-bottom:1.5rem;">What I Bring</h3>
+        <div class="skills-grid">
+          <div class="skill-card reveal reveal-delay-1">
+            <p class="skill-card-label">Business</p>
+            <p class="skill-card-items">Entrepreneurship · Financial Modeling · Business Planning · Market Research</p>
+          </div>
+          <div class="skill-card reveal reveal-delay-2">
+            <p class="skill-card-label">Leadership</p>
+            <p class="skill-card-items">Team Management · Strategic Planning · Project Coordination · Public Speaking</p>
+          </div>
+          <div class="skill-card reveal reveal-delay-3">
+            <p class="skill-card-label">Technical</p>
+            <p class="skill-card-items">Excel (Advanced) · PowerPoint · Financial Modeling · Competitive Analysis</p>
+          </div>
+          <div class="skill-card reveal reveal-delay-4">
+            <p class="skill-card-label">Industry</p>
+            <p class="skill-card-items">Sports Management · Social Media Marketing · Operations Management · Event Coordination</p>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.25rem 1.5rem;background:rgba(75,0,130,0.05);border-radius:8px;border:1px solid var(--border);" class="reveal">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.25rem;">CONCENTRATION</p>
+          <p style="font-weight:600;color:var(--purple);">Entrepreneurship</p>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem;margin-bottom:0.25rem;">FACULTY ADVISOR</p>
+          <p style="font-weight:600;color:var(--purple);">Melvin Thomas Miller</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section id="capstone">
+  <div class="container capstone-inner">
+    <div class="capstone-badge">★ Senior Defense Day — Featured Venture</div>
+    <p class="section-label">BA 432 Senior Capstone</p>
+    <h2 class="section-title reveal">Jarvis Elite Development<br>Basketball Academy</h2>
+    <p class="section-sub reveal">Faith-based dual-market basketball training for youth (ages 8–18) and adult athletes in Columbia, SC — anchored in Jeremiah 29:11.</p>
+
+    <div class="capstone-grid">
+      <div class="capstone-text">
+        <h3>The Problem</h3>
+        <p class="reveal">Columbia, SC has no organization serving both youth athletes and adult professional aspirants under one faith-based roof. Youth players lack access to integrated academic support, character development, and structured training at an affordable price point.</p>
+        <p class="reveal">The city has over 200 church organizations with gym space sitting underutilized, and an entire generation of athletes going underdeveloped because the right structure never existed to serve them.</p>
+        <h3>The Solution</h3>
+        <div class="pillars reveal">
+          <div class="pillar">
+            <div class="pillar-icon">🏀</div>
+            <div>
+              <div class="pillar-title">Youth Division</div>
+              <div class="pillar-desc">Ages 8–18 · Basic $150 / Standard $300 / Elite $500 per month</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🏆</div>
+            <div>
+              <div class="pillar-title">Adult Professional Development</div>
+              <div class="pillar-desc">18+ pursuing overseas/domestic opportunities · $600/month + placement fees</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">⛪</div>
+            <div>
+              <div class="pillar-title">Church Partnership Model</div>
+              <div class="pillar-desc">Gym access at $800/month through pastoral relationships — eliminates facility costs</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🌟</div>
+            <div>
+              <div class="pillar-title">Community Service Credit System</div>
+              <div class="pillar-desc">Up to $100/month tuition discount for verified volunteer hours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.25rem;">Financial Snapshot</h3>
+        <div class="fin-snapshot reveal">
+          <div class="fin-card">
+            <div class="fin-val">$16,940</div>
+            <div class="fin-key">Startup Costs</div>
+          </div>
+          <div class="fin-card">
+            <div class="fin-val">$87,900</div>
+            <div class="fin-key">Year 1 Revenue</div>
+          </div>
+          <div class="fin-card">
+            <div class="fin-val">Month 2</div>
+            <div class="fin-key">Break-Even</div>
+          </div>
+          <div class="fin-card">
+            <div class="fin-val">100%</div>
+            <div class="fin-key">Owner Equity</div>
+          </div>
+          <div class="fin-card">
+            <div class="fin-val">$22</div>
+            <div class="fin-key">Acq. Cost/Client</div>
+          </div>
+          <div class="fin-card">
+            <div class="fin-val">4,900</div>
+            <div class="fin-key">TAM Athletes</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;" class="reveal">
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.4);margin-bottom:1rem;letter-spacing:0.08em;text-transform:uppercase;">Deliverables</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <a href="#" class="btn btn-outline" style="justify-content:center;font-size:0.78rem;">📄 Executive Summary</a>
+            <a href="#" class="btn btn-outline" style="justify-content:center;font-size:0.78rem;">📊 Pitch Deck</a>
+            <a href="#" class="btn btn-outline" style="justify-content:center;font-size:0.78rem;">📈 Financial Workbook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">Academic &amp; Professional Work</p>
+    <h2 class="section-title reveal">Project Portfolio</h2>
+    <p class="section-sub reveal">A curated showcase of impactful work across the Benedict College experience.</p>
+    <div class="projects-grid">
+      <div class="project-card featured reveal">
+        <span class="project-tag">★ Capstone Feature</span>
+        <h3 class="project-title">Jarvis Elite Development Basketball Academy</h3>
+        <p class="project-meta">BA 432 Senior Capstone · Spring 2026 · Business Plan &amp; Live Pitch</p>
+        <p class="project-desc">Designed, modeled, and pitched a complete investor-ready business plan for a faith-based dual-market basketball training organization. Presented on Senior Defense Day to faculty panel. Built full financial workbook, executive summary, and pitch deck from scratch after midterm rebuild.</p>
+        <div class="project-skills">
+          <span class="skill-tag">Financial Modeling</span>
+          <span class="skill-tag">Business Planning</span>
+          <span class="skill-tag">Market Research</span>
+          <span class="skill-tag">Entrepreneurship</span>
+          <span class="skill-tag">Public Pitch</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-1">
+        <span class="project-tag">MKT 432</span>
+        <h3 class="project-title">Sports Training Industry Primary Research — Sweat Elite</h3>
+        <p class="project-meta">MKT 432 Marketing Research · Spring 2026 · Primary Research Study</p>
+        <p class="project-desc">Conducted six qualitative consumer insight interviews for real client Dre Sweat (Sweat Elite Basketball Training) in Columbia, SC. Produced full research report with AI-assisted analysis, consumer personas, strategic recommendations, and survey question worksheet.</p>
+        <div class="project-skills">
+          <span class="skill-tag">Primary Research</span>
+          <span class="skill-tag">Consumer Interviews</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag">Strategic Recommendations</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-2">
+        <span class="project-tag">BA 332</span>
+        <h3 class="project-title">JEDBA Small Business Operations Plan</h3>
+        <p class="project-meta">BA 332 Small Business Management · Spring 2026 · Operations &amp; Strategy</p>
+        <p class="project-desc">Developed full small business operations plan for Jarvis Elite including working capital analysis, subscription revenue modeling, startup cost classification, and operational structure applying the JEDBA church partnership facility model.</p>
+        <div class="project-skills">
+          <span class="skill-tag">Operations</span>
+          <span class="skill-tag">Working Capital</span>
+          <span class="skill-tag">Revenue Modeling</span>
+          <span class="skill-tag">Small Business Strategy</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-3">
+        <span class="project-tag">MGT 437</span>
+        <h3 class="project-title">Walt Disney Company Strategic Analysis</h3>
+        <p class="project-meta">MGT 437 Business Policy · Spring 2026 · Case Study Analysis</p>
+        <p class="project-desc">Conducted in-depth strategic analysis of The Walt Disney Company applying SWOT framework, competitive positioning, and business policy frameworks to evaluate growth strategy, content diversification, and streaming market dynamics.</p>
+        <div class="project-skills">
+          <span class="skill-tag">SWOT Analysis</span>
+          <span class="skill-tag">Strategic Management</span>
+          <span class="skill-tag">Competitive Analysis</span>
+          <span class="skill-tag">Business Policy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS SHOWCASE (new section) -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label reveal">Skills Showcase</p>
+    <h2 class="section-title reveal">What I Do Well</h2>
+    <p class="section-sub reveal">Organized across three domains — technical, leadership, and industry-specific capabilities built through four years of work, academics, and entrepreneurship.</p>
+    <div class="skills-showcase">
+      <div class="reveal">
+        <p class="skill-cat-title">Technical</p>
+        <ul class="skill-list">
+          <li>Financial Modeling &amp; Excel (Advanced)</li>
+          <li>Business Plan Development</li>
+          <li>Market Research &amp; Data Analysis</li>
+          <li>PowerPoint &amp; Presentation Design</li>
+          <li>AI-Assisted Research &amp; Analysis</li>
+          <li>Revenue &amp; Cash Flow Modeling</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="skill-cat-title">Leadership</p>
+        <ul class="skill-list">
+          <li>Team Management &amp; Coordination</li>
+          <li>Strategic Planning</li>
+          <li>Public Speaking &amp; Investor Pitching</li>
+          <li>Event Coordination (100+ attendees)</li>
+          <li>Conflict Resolution</li>
+          <li>Entrepreneurial Execution</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="skill-cat-title">Industry</p>
+        <ul class="skill-list">
+          <li>Sports &amp; Athletic Development</li>
+          <li>Faith-Based Community Engagement</li>
+          <li>Social Media Marketing Strategy</li>
+          <li>Competitive Analysis</li>
+          <li>Retail &amp; Customer Service Operations</li>
+          <li>Small Business Launch &amp; Operations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="container">
+    <p class="section-label reveal">Professional Profile</p>
+    <h2 class="section-title reveal">Résumé</h2>
+    <div class="download-bar reveal">
+      <a href="Legree_Jarvis_Resume.pdf" download class="btn btn-primary">⬇ Download PDF</a>
+      <a href="https://linkedin.com/in/jarvis-legree-69b905326" target="_blank" class="btn btn-outline" style="background:transparent;color:var(--purple);border-color:var(--purple);">View LinkedIn</a>
+    </div>
+    <div class="resume-layout" style="margin-top:3rem;">
+      <div>
+        <div class="objective-box reveal">
+          <p><strong>Professional Objective</strong><br><br>Results-driven Business Management graduate from Benedict College seeking a role in entrepreneurship, business operations, or sports management. Founder of Jarvis Elite Development Basketball Academy — a faith-based startup launching in Columbia, SC — with demonstrated ability to build from concept to investor-ready business plan. Four years of continuous full-time employment alongside full-time academics.</p>
+        </div>
+        <div class="resume-section reveal">
+          <p class="resume-section-title">Education</p>
+          <div class="resume-item">
+            <p class="resume-item-title">Bachelor of Science, Business Management</p>
+            <p class="resume-item-sub">Benedict College — Tyrone Adam Burroughs School of Business &amp; Entrepreneurship</p>
+            <p class="resume-item-date">Expected May 2026 · GPA: 2.87 · 119 Credit Hours</p>
+            <p style="font-size:0.82rem;color:#4B5563;">Concentration: Entrepreneurship · Advisor: Melvin Thomas Miller</p>
+          </div>
+        </div>
+        <div class="resume-section reveal">
+          <p class="resume-section-title">Certifications &amp; Training</p>
+          <div class="resume-item">
+            <ul>
+              <li>BA 432 Senior Capstone Business Plan — Benedict College (2026)</li>
+              <li>Collegiate Basketball — Lower Richland HS &amp; Collegiate Level (2015–2020)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resume-section reveal">
+          <p class="resume-section-title">Leadership &amp; Involvement</p>
+          <div class="resume-item">
+            <ul>
+              <li>Founder, Jarvis Elite Development Basketball Academy (2025–Present)</li>
+              <li>Benedict College Event Staff — Work-Study (2022–Present)</li>
+              <li>Intramural &amp; Recreational Basketball — Benedict College (2022–Present)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="resume-section reveal">
+          <p class="resume-section-title">Professional Experience</p>
+          <div class="resume-item">
+            <p class="resume-item-title">Stocker / Sales Associate</p>
+            <p class="resume-item-sub">Walmart · Columbia, SC</p>
+            <p class="resume-item-date">February 2022 – Present</p>
+            <ul>
+              <li>Maintained product availability across multiple departments, reducing out-of-stock incidents through proactive inventory monitoring.</li>
+              <li>Assisted 50+ customers daily with product location, driving positive shopping experience and repeat business.</li>
+              <li>Demonstrated consistent reliability across overnight and early-morning shifts while completing full-time academic coursework simultaneously.</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <p class="resume-item-title">Event Staff — Work-Study</p>
+            <p class="resume-item-sub">Benedict College · Columbia, SC</p>
+            <p class="resume-item-date">2022 – Present</p>
+            <ul>
+              <li>Coordinated logistics and staffing for campus-wide events serving 100+ students, faculty, and community guests.</li>
+              <li>Managed event setup, registration, and attendee service for institutional ceremonies and student activities.</li>
+              <li>Demonstrated professionalism and leadership representing Benedict College's commitment to institutional excellence.</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <p class="resume-item-title">Founder &amp; Director</p>
+            <p class="resume-item-sub">Jarvis Elite Development Basketball Academy · Columbia, SC</p>
+            <p class="resume-item-date">2025 – Present</p>
+            <ul>
+              <li>Designed complete business model serving 37–45 Year 1 clients across youth (8–18) and adult (18+) markets with tiered pricing from $150–$600/month.</li>
+              <li>Built investor-ready financial workbook projecting $87,900 Year 1 revenue on $16,940 startup capital with 100% owner equity.</li>
+              <li>Secured church partnership facility model reducing facility costs to $800/month through pastoral community relationships.</li>
+              <li>Presented business plan on Senior Defense Day to Benedict College faculty panel.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resume-section reveal">
+          <p class="resume-section-title">Key Academic Projects</p>
+          <div class="resume-item">
+            <ul>
+              <li><strong>BA 432:</strong> JEDBA Business Plan — Full financial model, executive summary, pitch deck, Senior Defense Day presentation.</li>
+              <li><strong>MKT 432:</strong> Sweat Elite consumer research — 6 qualitative interviews, AI analysis, strategic report.</li>
+              <li><strong>BA 332:</strong> Small business operations plan — working capital, subscription modeling, startup classification.</li>
+              <li><strong>MGT 437:</strong> Walt Disney Company strategic analysis — SWOT, competitive positioning, business policy frameworks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="container">
+    <p class="section-label reveal">Growth &amp; Vision</p>
+    <h2 class="section-title reveal">Capstone Reflection</h2>
+    <p class="section-sub reveal">My transformation from student to professional — in my own words.</p>
+    <div class="reflection-grid">
+      <div class="reflection-card reveal">
+        <div class="reflection-num">01</div>
+        <h3 class="reflection-title">My Journey at Benedict</h3>
+        <p class="reflection-text">When I arrived at Benedict College, I had a vague sense of what I wanted — something in business, something connected to basketball, something that mattered. I did not have a plan. I had a direction and a work ethic. What Benedict gave me was the framework to turn that consistency into something with structure, purpose, and real-world application. That shift happened when I started developing JEDBA. What began as a class project became something I could not stop thinking about. Standing in front of a faculty panel on Senior Defense Day defending my numbers made it real. Benedict gave me the tools. The vision carried me the rest of the way.</p>
+      </div>
+      <div class="reflection-card reveal reveal-delay-1">
+        <div class="reflection-num">02</div>
+        <h3 class="reflection-title">Challenges &amp; Breakthroughs</h3>
+        <p class="reflection-text">The most significant challenge I faced at Benedict was not academic — it was logistical. Working a job, managing transportation, handling the unexpected costs of adult life while producing college-level work is something that does not get talked about enough. There were moments where I was running on three hours of sleep, submitting assignments between shifts. The breakthrough came when I stopped seeing the work as separate things competing for my attention and started seeing it as one unified effort. The midterm feedback on my capstone was the hardest professional moment of my college career. Instead of walking away, I attacked it. I rebuilt the financial model from scratch and came back with a submission that earned eligibility to pitch. That response is the breakthrough I am most proud of.</p>
+      </div>
+      <div class="reflection-card reveal reveal-delay-2">
+        <div class="reflection-num">03</div>
+        <h3 class="reflection-title">My Professional Future</h3>
+        <p class="reflection-text">When I walk across that stage in May 2026, the first thing I am doing is launching Jarvis Elite Development Basketball Academy. Not thinking about it. Launching it. Beyond JEDBA, my roadmap is sequenced intentionally: the academy first, a barbershop as a second revenue stream next, then real estate investment as the long-term wealth-building strategy. Graduate school is also part of the plan — an MBA program in South Carolina that deepens my business acumen while JEDBA is in its early operational years. Everything I build going forward will carry the values I brought to this institution: faith, work ethic, accountability, and the belief that every person has a purpose worth developing. That is not just JEDBA's tagline. That is how I live.</p>
+      </div>
+    </div>
+    <div class="verse-banner reveal">
+      <blockquote>"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end."</blockquote>
+      <cite>— Jeremiah 29:11 KJV</cite>
+    </div>
+  </div>
+</section>
+
+<!-- AI REFLECTION (extra credit required paragraph) -->
+<section id="ai-reflection">
+  <div class="container">
+    <p class="section-label reveal">Extra Credit — AI Reflection</p>
+    <h2 class="section-title reveal">How I Used AI to Build This</h2>
+    <p class="section-sub reveal">Required paragraph: tool used, what I asked for, what it got wrong, what I'd do differently.</p>
+    <div class="ai-content reveal">
+      <p>For this assignment, I used Claude (claude.ai) as my primary AI tool throughout the process of building both the resume and this HTML portfolio. I used Claude to help me translate the content from my existing BA 432 Senior Capstone Portfolio into an upgraded, visually distinctive single-file HTML page that goes beyond the template Dr. G provided. I described my background, my JEDBA business, my work history, and my goals, and Claude generated the HTML, CSS, and JavaScript structure — which I then reviewed, refined, and tested to ensure everything was accurate to my real experience and contained no placeholder text.</p>
+      <p>What the AI got wrong on the first conceptual pass was a tendency to keep the design too safe and generic — defaulting toward a look that felt like every other student portfolio. I had to push for something with more personality, sharper typography, and design choices that actually reflected who I am as a founder and as someone coming out of Benedict with a real business ready to launch. The financial figures also required careful attention — AI tools sometimes carry over earlier draft numbers, and I had to confirm the correct Year 1 revenue ($87,900) and break-even (Month 2) from my revised capstone workbook rather than earlier iterations.</p>
+      <p>If I were doing this again, I would start with a clearer brief about the exact aesthetic direction before generating any code — specifying the typography, the dark-versus-light balance, and the emotional tone I wanted the portfolio to communicate. That would reduce the number of refinement rounds needed. Overall, using AI as a collaborative tool — not a shortcut — produced something I am genuinely proud to share with an employer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal">Let's Connect</p>
+    <h2 class="section-title reveal">Contact Information</h2>
+    <p class="section-sub reveal">Ready to talk business, basketball, or both.</p>
+    <div class="contact-grid">
+      <a href="mailto:Jarvis.Legree53@my.benedict.edu" class="contact-card reveal">
+        <p class="contact-label">Email</p>
+        <p class="contact-val">Jarvis.Legree53@my.benedict.edu</p>
+      </a>
+      <a href="tel:8037040692" class="contact-card reveal reveal-delay-1">
+        <p class="contact-label">Phone</p>
+        <p class="contact-val">(803) 704-0692</p>
+      </a>
+      <a href="https://linkedin.com/in/jarvis-legree-69b905326" target="_blank" class="contact-card reveal reveal-delay-2">
+        <p class="contact-label">LinkedIn</p>
+        <p class="contact-val">linkedin.com/in/jarvis-legree-69b905326</p>
+      </a>
+      <div class="contact-card reveal reveal-delay-3">
+        <p class="contact-label">Location</p>
+        <p class="contact-val">Columbia, South Carolina</p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;font-size:0.82rem;color:rgba(255,255,255,0.3);">References available upon request.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Jarvis Legree · BA 432 Senior Capstone Portfolio · Benedict College · Spring 2026 · Dr. Chantil Wright-Galloway</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--purple)' : '';
+    });
+  });
+</script>
+</body>
+</html>
